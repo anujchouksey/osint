@@ -7,6 +7,7 @@ import PhoneIntel from './modules/PhoneIntel';
 import SigintIntel from './modules/SigintIntel';
 import ImintIntel from './modules/ImintIntel';
 import VulnScanner from './modules/VulnScanner';
+import WebCheck from './modules/WebCheck';
 import ReconToolbox from './modules/ReconToolbox';
 import AutoRecon from './modules/AutoRecon';
 import ActiveRecon from './modules/ActiveRecon';
@@ -16,13 +17,19 @@ import AdvancedRecon from './modules/AdvancedRecon';
 
 function App() {
   const [activeModule, setActiveModule] = useState('ip');
+  const [isCollapsed, setIsCollapsed] = useState(false);
 
   return (
-    <div className="flex min-h-screen bg-background text-white font-sans selection:bg-primary/30">
-      <Sidebar activeModule={activeModule} setActiveModule={setActiveModule} />
+    <div className="flex min-h-screen bg-background text-white font-sans selection:bg-primary/30 overflow-hidden">
+      <Sidebar
+        activeModule={activeModule}
+        setActiveModule={setActiveModule}
+        isCollapsed={isCollapsed}
+        setIsCollapsed={setIsCollapsed}
+      />
 
-      <main className="flex-1 p-8 lg:p-12 transition-all duration-300 ease-in-out ml-20 lg:ml-72">
-        <header className="flex justify-between items-center mb-12 animate-slide-down">
+      <main className="flex-1 p-4 lg:p-12 transition-all duration-300 ease-in-out h-screen overflow-y-auto w-full relative">
+        <header className="flex justify-between items-center mb-12 animate-slide-down max-w-7xl mx-auto">
           <div>
             <h1 className="text-4xl font-bold tracking-tight bg-gradient-to-r from-white to-gray-400 bg-clip-text text-transparent">
               {activeModule === 'ip' && 'IP Intelligence'}
@@ -35,7 +42,9 @@ function App() {
               {activeModule === 'vuln' && 'Vulnerability Scanner'}
               {activeModule === 'advanced-recon' && 'Advanced Passive Recon'}
               {activeModule === 'auto-recon' && 'Auto-Recon Operations'}
-              {activeModule === 'recon-shop' && 'Recon Toolbox'}
+              {activeModule === 'command-center' && 'Warp Command Center'}
+              {activeModule === 'webcheck' && 'Web-Check Analyzer'}
+              {activeModule === 'recon' && 'Recon Toolbox'}
             </h1>
             <p className="text-gray-400 mt-2 font-light">
               {activeModule === 'ip' && 'Geolocation and network analysis module'}
@@ -48,7 +57,9 @@ function App() {
               {activeModule === 'vuln' && 'Passive vulnerability assessment and command generation'}
               {activeModule === 'advanced-recon' && 'Advanced passive intelligence gathering'}
               {activeModule === 'auto-recon' && 'Automated reconnaissance command generation'}
-              {activeModule === 'recon-shop' && 'Curated OSINT tools and resources'}
+              {activeModule === 'command-center' && 'Next-gen terminal interface with AI blocks'}
+              {activeModule === 'webcheck' && 'Comprehensive site intelligence and security auditing'}
+              {activeModule === 'recon' && 'Curated OSINT tools and resources'}
             </p>
           </div>
           <div className="flex items-center gap-4">
@@ -72,7 +83,9 @@ function App() {
           {activeModule === 'vuln' && <VulnScanner />}
           {activeModule === 'advanced-recon' && <AdvancedRecon />}
           {activeModule === 'auto-recon' && <AutoRecon />}
-          {activeModule === 'recon-shop' && <ReconToolbox />}
+          {activeModule === 'command-center' && <CommandCenter />}
+          {activeModule === 'webcheck' && <WebCheck />}
+          {activeModule === 'recon' && <ReconToolbox />}
         </div>
       </main>
     </div>
