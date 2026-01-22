@@ -20,7 +20,7 @@ function App() {
   const [isCollapsed, setIsCollapsed] = useState(false);
 
   return (
-    <div className="flex min-h-screen bg-background text-white font-sans selection:bg-primary/30 overflow-hidden">
+    <div className="flex min-h-screen bg-gradient-to-br from-[#0a0a0a] via-[#0f0f1a] to-[#0a0a0a] text-white font-sans selection:bg-primary/30 overflow-hidden">
       <Sidebar
         activeModule={activeModule}
         setActiveModule={setActiveModule}
@@ -29,7 +29,10 @@ function App() {
       />
 
       <main className="flex-1 p-4 lg:p-12 transition-all duration-300 ease-in-out h-screen overflow-y-auto w-full relative">
-        <header className="flex justify-between items-center mb-12 animate-slide-down max-w-7xl mx-auto">
+        {/* Warp.dev style gradient overlay */}
+        <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-accent/5 pointer-events-none" />
+
+        <header className="flex justify-between items-center mb-12 animate-slide-down max-w-7xl mx-auto relative z-10">
           <div>
             <h1 className="text-4xl font-bold tracking-tight bg-gradient-to-r from-white to-gray-400 bg-clip-text text-transparent">
               {activeModule === 'ip' && 'IP Intelligence'}

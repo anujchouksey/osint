@@ -16,8 +16,8 @@ const Sidebar = ({ activeModule, setActiveModule, isCollapsed, setIsCollapsed })
         { id: 'vuln', label: 'Vuln Scanner', icon: AlertTriangle },
         { id: 'advanced-recon', label: 'Advanced Passive', icon: Database },
         { id: 'auto-recon', label: 'Auto-Recon Ops', icon: Terminal },
-        { id: 'command-center', label: 'Command Center (Warp)', icon: Terminal },
-        { id: 'webcheck', label: 'Web-Check Analyzer', icon: Globe },
+        { id: 'command-center', label: 'Command Center', icon: Terminal },
+        { id: 'webcheck', label: 'Web-Check', icon: Globe },
         { id: 'recon', label: 'Recon Toolbox', icon: Package },
         { id: 'activerecon', label: 'Active Simulation', icon: Activity },
     ];
@@ -29,7 +29,7 @@ const Sidebar = ({ activeModule, setActiveModule, isCollapsed, setIsCollapsed })
             <button
                 onClick={() => setActiveModule(item.id)}
                 className={`w-full flex items-center gap-3 px-3 py-3 rounded-xl transition-all duration-200 group relative ${isActive
-                    ? 'bg-primary/20 text-primary border border-primary/20'
+                    ? 'bg-primary/20 text-primary border border-primary/20 shadow-[0_0_15px_rgba(99,102,241,0.2)]'
                     : 'text-gray-400 hover:bg-white/5 hover:text-white'
                     } ${isCollapsed ? 'justify-center' : ''}`}
                 title={isCollapsed ? item.label : ''}
@@ -43,57 +43,51 @@ const Sidebar = ({ activeModule, setActiveModule, isCollapsed, setIsCollapsed })
                 {isActive && !isCollapsed && (
                     <div className="ml-auto w-1.5 h-1.5 rounded-full bg-primary shadow-[0_0_8px_rgba(99,102,241,0.5)]" />
                 )}
-                {isActive && isCollapsed && (
-                    <div className="absolute right-1 top-1 w-1.5 h-1.5 rounded-full bg-primary shadow-[0_0_8px_rgba(99,102,241,0.5)]" />
-                )}
             </button>
         );
     };
 
     return (
-        <div
-            className={`${isCollapsed ? 'w-20' : 'w-64'} h-screen bg-surface border-r border-white/10 flex flex-col transition-all duration-300 ease-in-out relative z-40 shadow-2xl`}
-        >
-            {/* Collapse Toggle */}
-            <button
-                onClick={() => setIsCollapsed(!isCollapsed)}
-                className="absolute -right-3 top-8 bg-surface border border-white/10 rounded-full p-1 text-gray-400 hover:text-white hover:bg-white/10 transition-colors z-50 transform hover:scale-110"
-            >
-                {isCollapsed ? <ChevronRight className="w-3 h-3" /> : <ChevronLeft className="w-3 h-3" />}
-            </button>
+        <aside className={`${isCollapsed ? 'w-20' : 'w-72'} bg-black/40 backdrop-blur-xl border-r border-white/10 p-4 flex flex-col gap-6 transition-all duration-300 ease-in-out relative overflow-hidden`}>
+            {/* Warp.dev gradient accent */}
+            <div className="absolute top-0 left-0 w-1 h-full bg-gradient-to-b from-primary via-accent to-secondary opacity-50" />
 
             {/* Header */}
-            <div className={`flex items-center gap-3 px-4 py-6 mb-4 ${isCollapsed ? 'justify-center' : ''}`}>
-                <div className="p-2 bg-primary/20 rounded-lg flex-shrink-0">
-                    <Shield className="w-6 h-6 text-primary" />
-                </div>
+            <div className="flex items-center justify-between mb-2 relative z-10">
                 {!isCollapsed && (
-                    <h1 className="text-xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-white to-gray-400 whitespace-nowrap overflow-hidden animate-fade-in">
-                        OSINT Tool
-                    </h1>
+                    <div className="flex items-center gap-2 animate-fade-in">
+                        <Shield className="w-8 h-8 text-primary drop-shadow-[0_0_8px_rgba(99,102,241,0.6)]" />
+                        <div>
+                            <h2 className="text-lg font-bold bg-gradient-to-r from-white to-gray-400 bg-clip-text text-transparent">OSINT</h2>
+                            <p className="text-[10px] text-gray-500 font-mono">v2.0</p>
+                        </div>
+                    </div>
                 )}
+                <button
+                    onClick={() => setIsCollapsed(!isCollapsed)}
+                    className="p-2 hover:bg-white/10 rounded-lg transition-colors text-gray-400 hover:text-white"
+                    title={isCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
+                >
+                    {isCollapsed ? <ChevronRight className="w-5 h-5" /> : <ChevronLeft className="w-5 h-5" />}
+                </button>
             </div>
 
-            <div className="flex-1 overflow-y-auto overflow-x-hidden space-y-6 custom-scrollbar px-2">
-                <nav className="space-y-1">
-                    {!isCollapsed && <div className="px-2 text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2 animate-fade-in">Core Modules</div>}
-                    {menuItems.map((item) => (
-                        <NavButton key={item.id} item={item} />
-                    ))}
-                </nav>
+            {/* Core Modules */}
+            <nav className="flex-1 overflow-y-auto custom-scrollbar space-y-1 relative z-10">
+                {!isCollapsed && <div className="text-xs font-semibold text-gray-500 mb-2 px-3">CORE MODULES</div>}
+                {menuItems.map(item => <NavButton key={item.id} item={item} />)}
 
-                <nav className="space-y-1">
-                    {!isCollapsed && <div className="px-2 text-xs font-semibold text-red-500/80 uppercase tracking-wider mb-2 animate-fade-in">Ethical Hacker</div>}
-                    {advancedItems.map((item) => (
-                        <NavButton key={item.id} item={item} />
-                    ))}
-                </nav>
-            </div>
+                {!isCollapsed && <div className="text-xs font-semibold text-gray-500 mb-2 px-3 mt-6">ADVANCED OPS</div>}
+                {advancedItems.map(item => <NavButton key={item.id} item={item} />)}
+            </nav>
 
-            <div className={`mt-auto px-4 py-4 text-xs text-center text-gray-500 border-t border-white/5 whitespace-nowrap overflow-hidden ${isCollapsed ? 'opacity-0' : 'opacity-100'} transition-opacity`}>
-                &copy; 2026 Semantic
-            </div>
-        </div>
+            {/* Footer */}
+            {!isCollapsed && (
+                <div className="border-t border-white/10 pt-4 text-center relative z-10">
+                    <p className="text-xs text-gray-500 font-mono">Powered by OSINT</p>
+                </div>
+            )}
+        </aside>
     );
 };
 

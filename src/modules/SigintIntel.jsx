@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import RadioScanner from '../components/RadioScanner';
 import { Radio, Activity, Wifi, Cpu, Search } from 'lucide-react';
 
 const SigintIntel = () => {
@@ -10,10 +11,6 @@ const SigintIntel = () => {
         if (!mac) return;
         setLoading(true);
         setVendor(null);
-
-        // Simulated lookup since most MAC APIs have CORS or Rate limits.
-        // In a real app, this would hit a backend proxy.
-        // We will provide a "Direct Lookup" link fallback.
 
         try {
             const res = await fetch(`https://api.macvendors.com/${mac}`);
@@ -38,10 +35,16 @@ const SigintIntel = () => {
         { name: 'GSM (2G/3G/4G)', range: '850/900/1800/1900 MHz', icon: Cpu },
     ];
 
+    // Radio Scanner state
+    const [active, setActive] = useState(false);
+    const [freq, setFreq] = useState(88.5);
+    const [mode, setMode] = useState('FM');
+    const [volume, setVolume] = useState(50);
+
     return (
         <div className="space-y-8 animate-fade-in">
             {/* MAC Lookup Section */}
-            <section className="bg-surface border border-white/10 rounded-2xl p-6">
+            <section className="glass p-6">
                 <h3 className="text-xl font-bold mb-4 flex items-center gap-2">
                     <Cpu className="w-6 h-6 text-primary" />
                     MAC Address Analysis
@@ -91,7 +94,7 @@ const SigintIntel = () => {
                     {frequencies.map((freq, i) => {
                         const Icon = freq.icon;
                         return (
-                            <div key={i} className="bg-surface border border-white/10 rounded-xl p-4 flex items-center gap-4 hover:border-accent/30 transition-all">
+                            <div key={i} className="glass p-4 flex items-center gap-4 hover:border-accent/30 transition-all">
                                 <div className="p-3 bg-white/5 rounded-lg text-accent">
                                     <Icon className="w-5 h-5" />
                                 </div>
@@ -103,6 +106,20 @@ const SigintIntel = () => {
                         );
                     })}
                 </div>
+            </section>
+
+            {/* Radio Scanner Integration */}
+            <section className="mt-8">
+                <RadioScanner
+                    active={active}
+                    setActive={setActive}
+                    freq={freq}
+                    setFreq={setFreq}
+                    mode={mode}
+                    setMode={setMode}
+                    volume={volume}
+                    setVolume={setVolume}
+                />
             </section>
         </div>
     );
