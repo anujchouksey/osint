@@ -1,5 +1,5 @@
 import React from 'react';
-import { MapPin, Globe, Search, Smartphone, Shield, Radio, Camera, AlertTriangle, Package, Terminal, Activity, FileSearch, Database, ChevronLeft, ChevronRight, Menu } from 'lucide-react';
+import { MapPin, Globe, Search, Smartphone, Shield, Radio, Camera, AlertTriangle, Package, Terminal, Activity, FileSearch, Database, ChevronLeft, ChevronRight, Menu, Phone } from 'lucide-react';
 
 const Sidebar = ({ activeModule, setActiveModule, isCollapsed, setIsCollapsed }) => {
     const menuItems = [
@@ -20,6 +20,7 @@ const Sidebar = ({ activeModule, setActiveModule, isCollapsed, setIsCollapsed })
         { id: 'webcheck', label: 'Web-Check', icon: Globe },
         { id: 'recon', label: 'Recon Toolbox', icon: Package },
         { id: 'activerecon', label: 'Active Simulation', icon: Activity },
+        { id: 'comms', label: 'Global Comms', icon: Phone },
     ];
 
     const NavButton = ({ item }) => {

@@ -14,6 +14,7 @@ import ActiveRecon from './modules/ActiveRecon';
 
 import MediaForensics from './modules/MediaForensics';
 import AdvancedRecon from './modules/AdvancedRecon';
+import CommsSystem from './modules/CommsSystem';
 
 function App() {
   const [activeModule, setActiveModule] = useState('ip');
@@ -48,6 +49,7 @@ function App() {
               {activeModule === 'command-center' && 'Warp Command Center'}
               {activeModule === 'webcheck' && 'Web-Check Analyzer'}
               {activeModule === 'recon' && 'Recon Toolbox'}
+              {activeModule === 'comms' && 'Global Secure Communications'}
             </h1>
             <p className="text-gray-400 mt-2 font-light">
               {activeModule === 'ip' && 'Geolocation and network analysis module'}
@@ -63,6 +65,7 @@ function App() {
               {activeModule === 'command-center' && 'Next-gen terminal interface with AI blocks'}
               {activeModule === 'webcheck' && 'Comprehensive site intelligence and security auditing'}
               {activeModule === 'recon' && 'Curated OSINT tools and resources'}
+              {activeModule === 'comms' && 'Encrypted SIP/VoIP Softphone and Signal System'}
             </p>
           </div>
           <div className="flex items-center gap-4">
@@ -89,6 +92,7 @@ function App() {
           {activeModule === 'command-center' && <CommandCenter />}
           {activeModule === 'webcheck' && <WebCheck />}
           {activeModule === 'recon' && <ReconToolbox />}
+          {activeModule === 'comms' && <CommsSystem />}
         </div>
       </main>
     </div>
